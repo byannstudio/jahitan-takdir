@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jahitan Takdir 🧵 Life Path & Destiny Matrix</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#4a2a45;--benang:#c2456b;--kain:#fff8fb;--mentega:#ffd977;--lila:#d9c8f6;--mint:#bfe5d6}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font:16px/1.65 Nunito,sans-serif;color:var(--tinta);background-color:#dcf1e9;
+background-image:repeating-linear-gradient(0deg,#8fcfba44 0 20px,transparent 20px 40px),repeating-linear-gradient(90deg,#8fcfba44 0 20px,transparent 20px 40px)}
+main{max-width:720px;margin:auto}
+h1,h2,h3,summary,button{font-family:Gaegu,cursive}
+h1{font-size:2.8rem;text-align:center;margin:10px 0;line-height:1.1}
+h2{font-size:1.9rem;margin:0 0 8px}h3{font-size:1.4rem;margin:16px 0 4px}
+.kain{background:var(--kain);border-radius:26px;padding:22px;margin:22px 0;outline:3px dashed var(--benang);outline-offset:-10px;box-shadow:0 0 0 3px var(--kain),0 8px 0 3px #4a2a4522}
+input,button{font-size:1.15rem;padding:10px 16px;border-radius:40px;border:3px solid var(--tinta)}
+input{font-family:Nunito;width:100%;margin:6px 0 12px;background:#fff}
+button{background:var(--mentega);color:var(--tinta);cursor:pointer;width:100%}
+:focus-visible{outline:4px solid #6b4fd0}
+.angka{font:700 5rem/1 Gaegu;width:120px;height:120px;border-radius:50%;background:var(--lila);border:4px dashed var(--tinta);display:grid;place-content:center;margin:auto}
+svg{width:100%;height:auto}
+.node{cursor:pointer}
+details{border-bottom:3px dashed #c2456b55;padding:8px 0}
+summary{font-size:1.3rem;cursor:pointer}
+#hasil{display:none}
+table{width:100%;border-collapse:collapse}th,td{border:2px dashed #c2456b88;padding:6px;text-align:center}
+.scroll{overflow-x:auto}.now{background:var(--mentega)}
+@media print{body{background:#fff}.kain{box-shadow:none}label,input,button{display:none}tr,h3{break-inside:avoid;break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>🧵 Jahitan Takdir 🎀</h1>
+<p style="text-align:center">Masukkan tanggal lahirmu, lalu kita jahit peta angkamu pelan-pelan.</p>
+<section class="kain">
+<label for="nama">Nama panggilan</label><input id="nama" placeholder="misal: Dinda">
+<label for="tgl">Tanggal lahir</label><input id="tgl" type="date" min="1900-01-01">
+<button id="go">🪡 Jahit takdirku</button>
+<p id="err" role="alert"></p>
+</section>
+
+<div id="hasil">
+<section class="kain" id="lp"></section>
+<section class="kain">
+<h2>🪢 Destiny Matrix Chart</h2>
+<p>Klik salah satu kancing untuk membaca artinya.</p>
+<svg id="chart" viewBox="0 0 400 400"></svg>
+<div id="info" aria-live="polite"></div>
+</section>
+<section class="kain"><h2>🔮 Gambaran per tahun</h2><label for="thn">Pilih tahun</label> <select id="thn" style="font:inherit;padding:8px 16px;border-radius:30px;border:3px solid var(--tinta)"></select><div id="tahun" aria-live="polite"></div></section>
+<div id="pro"></div>
+<section class="kain"><h2>📖 Penjelasan semua titik</h2><div id="semua"></div></section>
+</div>
+
+<section class="kain">
+<h2>🧺 Cara membacanya</h2>
+<p><b>Life Path</b> (numerologi) menggambarkan tema besar perjalanan hidup. Hari, bulan, dan tahun disederhanakan dulu, dijumlahkan, lalu disederhanakan lagi. Angka 11, 22, 33 disebut <i>master number</i> dan tidak disederhanakan.</p>
+<p><b>Destiny Matrix</b> memetakan tanggal lahir ke 22 arcana tarot. Angka di atas 22 dijumlahkan digitnya. Sisi kiri adalah hari, atas bulan, kanan tahun. Setiap arcana punya sisi terang (plus) dan sisi bayangan (minus). Munculnya sebuah angka bukan berarti nasib baik atau buruk.</p>
+<p><small>Ini untuk hiburan dan refleksi diri, bukan ramalan ilmiah. Keputusan tetap di tanganmu ya 💗</small></p>
+</section>
+</main>
+
+<script>
+// Life path: judul|gambaran|kekuatan|tantangan|cinta|karier|saran
+const LP={
+1:"Sang Perintis|Kamu belajar berdiri sendiri dan berani memulai.|Mandiri, tegas, penuh ide|Keras kepala, susah minta tolong|Butuh pasangan yang menghargai ruangmu|Wirausaha, pemimpin proyek, kreator|Memimpin juga berarti mendengar.",
+2:"Sang Penjalin|Jalanmu tentang kerja sama dan kepekaan.|Empati, diplomatis, sabar|Sungkan, takut konflik|Setia dan butuh rasa aman|Konselor, HR, mediator, tim kreatif|Kebutuhanmu juga penting.",
+3:"Sang Pencerita|Kamu hidup lewat ekspresi dan keceriaan.|Kreatif, komunikatif, optimis|Mudah teralih, menutupi sedih|Butuh obrolan dan tawa|Penulis, desainer, konten, hiburan|Selesaikan satu karya sebelum pindah.",
+4:"Sang Pembangun|Kamu membuat fondasi yang kokoh.|Disiplin, teliti, bisa diandalkan|Kaku, kerja berlebihan|Cinta lewat tindakan nyata|Teknik, keuangan, administrasi, arsitektur|Istirahat termasuk rencana.",
+5:"Sang Petualang|Temamu kebebasan dan perubahan.|Adaptif, berani, menarik|Bosan, impulsif|Butuh hubungan yang tidak mengekang|Travel, marketing, jurnalistik|Bebas tetap bisa berkomitmen.",
+6:"Sang Perawat|Kamu dipanggil untuk mengasuh dan mengharmoniskan.|Hangat, bertanggung jawab, artistik|Terlalu mengatur, mengorbankan diri|Sangat berorientasi keluarga|Pendidikan, kesehatan, desain, kuliner|Membantu tidak harus menyelamatkan.",
+7:"Sang Pencari|Kamu ingin memahami makna di balik segalanya.|Analitis, intuitif, mendalam|Menyendiri, curiga|Lambat percaya tapi tulus|Riset, data, psikologi, spiritualitas|Bagikan isi pikiranmu.",
+8:"Sang Pengelola|Temamu kuasa, materi, dan keadilan.|Ambisius, strategis, tangguh|Gila kerja, ingin kontrol|Perlu pasangan setara|Bisnis, manajemen, hukum, investasi|Sukses bukan satu-satunya nilaimu.",
+9:"Sang Pemberi|Kamu belajar mengasihi secara luas dan melepaskan.|Welas asih, bijak, kreatif|Sulit move on, idealis|Romantis dan penuh pengertian|Sosial, seni, pengajaran|Sisakan kasih untuk dirimu.",
+11:"Sang Penerang (Master)|Versi intens dari 2: intuisi yang menginspirasi.|Visioner, peka|Cemas, overthinking|Mencari koneksi jiwa|Seni, mentoring, penyembuhan|Tenangkan tubuh sebelum percaya firasat.",
+22:"Sang Arsitek Besar (Master)|Versi intens dari 4: mimpi besar yang diwujudkan.|Visi plus eksekusi|Tertekan oleh ekspektasi|Butuh pasangan suportif|Organisasi, infrastruktur, bisnis besar|Bangun bata demi bata.",
+33:"Sang Guru Kasih (Master)|Versi intens dari 6: melayani lewat teladan.|Penyayang, menyembuhkan|Memikul beban semua orang|Tulus, perlu batasan|Pendidikan, terapi, kemanusiaan|Kamu boleh berkata tidak."};
+const LX={1:"3, 5|Aku berani memulai dan mau dibantu.",2:"4, 8|Perasaanku layak didengar.",3:"1, 5|Suaraku berharga.",4:"2, 8|Aku membangun pelan tapi pasti.",5:"1, 7|Aku bebas sekaligus bertanggung jawab.",6:"2, 9|Aku juga layak dirawat.",7:"5, 9|Aku percaya proses mencari.",8:"2, 4|Aku memakai kuasaku dengan adil.",9:"3, 6|Aku memberi dan melepas dengan ringan.",11:"2, 6|Intuisiku jernih saat aku tenang.",22:"4, 8|Mimpi besarku dimulai dari langkah kecil.",33:"6, 9|Aku mengasihi dengan batas yang sehat."};
+// Arcana: nama|plus|minus|saran
+const AR=["Magician|inisiatif, pandai bicara|manipulatif, ragu memulai|wujudkan idemu","High Priestess|intuisi, bijaksana|tertutup, memendam|dengarkan suara batin","Empress|subur, kreatif, hangat|boros, posesif|rawat diri dan karyamu","Emperor|tegas, terstruktur|otoriter|pimpin dengan lembut","Hierophant|pengajar, menjaga nilai|dogmatis|belajar lalu berbagi","Lovers|hubungan, pilihan dari hati|plin-plan|pilih sesuai nilaimu","Chariot|gerak, tekad menang|agresif, terburu-buru|tentukan arah dulu","Justice|adil, logis|menghakimi|jujur pada sebab dan akibat","Hermit|reflektif, dalam|mengisolasi diri|menyendiri lalu kembali","Wheel of Fortune|peluang, luwes|pasrah, plin-plan|ikuti alur sambil bertindak","Strength|berani, berenergi|memaksa, meledak|salurkan lewat gerak","Hanged Man|sudut pandang baru, tulus|merasa korban|jeda dan lepaskan","Death|transformasi|takut berubah|tutup bab lama","Temperance|seimbang, sabar|berlebihan|cari takaran pas","Devil|karisma, paham materi|kecanduan, obsesi|kenali bayanganmu","Tower|membangun ulang|krisis, ledakan emosi|ubah sebelum runtuh","Star|harapan, bakat bersinar|minder, melamun|tampilkan karyamu","Moon|imajinasi, peka|takut, ilusi|cek fakta, tuliskan rasa","Sun|ceria, memimpin|egois, haus pujian|berbagi cahaya","Judgement|keluarga, panggilan jiwa|menyalahkan masa lalu|maafkan dan bangkit","World|luas, damai, global|sempit, sulit tuntas|jelajahi dan selesaikan","Fool|bebas, percaya hidup|ceroboh|melompat dengan sadar"];
+
+const $=id=>document.getElementById(id);
+const digit=n=>[...String(n)].reduce((a,b)=>a+ +b,0);
+const num=n=>{while(n>9&&![11,22,33].includes(n))n=digit(n);return n};
+const R=(...x)=>{let n=x.reduce((a,b)=>a+b,0);while(n>22)n=digit(n);return n};
+const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const AD=["Kamu punya daya untuk mengubah ide jadi nyata lewat kata dan tindakan.|Tertarik pada obrolan cerdas; hindari main tarik-ulur.|Penjualan, bicara di depan umum, bisnis sendiri.|Datang saat kamu berani menawarkan keahlianmu.", "Kamu membaca hal yang tidak diucapkan orang.|Butuh waktu untuk terbuka; sampaikan maumu, jangan minta ditebak.|Psikologi, riset, penulisan, konseling.|Stabil bila intuisi ditemani catatan keuangan.", "Kamu menumbuhkan apa pun yang kamu rawat.|Penuh kasih dan suka memanjakan; beri pasangan ruang.|Kecantikan, desain, kuliner, usaha rumahan.|Mengalir lewat karya indah; awasi belanja impulsif.", "Kamu kuat saat memegang arah dan aturan.|Protektif; belajar berkompromi.|Manajemen, teknik, pemerintahan, usaha.|Tumbuh lewat rencana jangka panjang.", "Kamu penjaga ilmu yang senang membimbing.|Serius dan menghargai komitmen; jangan menggurui.|Guru, pelatih, hukum, pendidikan.|Datang dari keahlian yang kamu ajarkan.", "Hidupmu banyak dibentuk oleh pilihan dan hubungan.|Romantis; pastikan tidak kehilangan dirimu.|Kemitraan, hubungan masyarakat, seni, mode.|Lancar lewat kolaborasi dengan perjanjian yang jelas.", "Kamu melaju kencang bila punya tujuan.|Suka pasangan yang dinamis; pelankan saat bertengkar.|Logistik, olahraga, travel, penjualan.|Mengikuti gerak dan target yang terukur.", "Kamu peka pada keseimbangan sebab dan akibat.|Butuh kejujuran dan kesetaraan.|Hukum, audit, analisis, negosiasi.|Rapi bila semua transaksi transparan.", "Kamu tumbuh lewat perenungan dan pendalaman.|Pelan tapi dalam; kabari pasangan saat butuh sendiri.|Riset, spesialis, penulis, konsultan.|Datang dari kedalaman ilmu; hidup hemat cocok.", "Hidupmu penuh putaran dan kesempatan tak terduga.|Pertemuan sering terasa kebetulan; tetap usahakan.|Media, perdagangan, acara, bidang yang berubah cepat.|Naik turun, jadi siapkan dana darurat.", "Kamu punya tenaga besar dan hati pemberani.|Penuh gairah; lembutkan cara menyampaikan marah.|Olahraga, kesehatan, proyek menantang.|Sebanding dengan energi yang kamu salurkan dengan sehat.", "Kamu melihat dunia dari sisi yang jarang dilihat orang.|Suka berkorban; pastikan hubungannya timbal balik.|Seni, sosial, inovasi, penyembuhan.|Tetapkan tarif yang layak, jangan selalu gratis.", "Kamu pandai bangkit dan memulai ulang.|Intens; berani melepas yang sudah selesai.|Transformasi bisnis, medis, renovasi, krisis.|Membaik saat cara lama berani ditinggalkan.", "Kamu penenang yang mampu meramu hal berbeda.|Lembut dan sabar; jangan memendam sampai meluap.|Terapi, kuliner, seni, diplomasi.|Stabil lewat tabungan rutin.", "Kamu magnetis dan paham sisi gelap manusia.|Waspadai cemburu dan ketergantungan.|Marketing, keuangan, psikologi, industri hiburan.|Besar potensinya; jaga etika dan hindari utang.", "Kamu berani merombak yang rapuh.|Bicarakan masalah kecil sebelum meledak.|Konstruksi, perubahan sistem, darurat.|Lindungi diri dengan cadangan dan asuransi.", "Kamu membawa harapan dan inspirasi.|Idealis; lihat pasangan apa adanya.|Seni, konten, teknologi, panggung.|Mengikuti keberanianmu tampil.", "Imajinasimu kaya dan perasaanmu tajam.|Tanyakan langsung, jangan menebak saat cemas.|Sastra, film, desain, psikologi.|Hindari keputusan saat emosi naik.", "Kamu menghangatkan dan menyemangati sekitar.|Ceria dan dermawan; dengarkan juga pasanganmu.|Kepemimpinan, pendidikan, anak, hiburan.|Lapang saat kamu bahagia berbagi, tetap beranggaran.", "Kamu terikat kuat dengan keluarga dan panggilan batin.|Restu dan nilai keluarga terasa penting.|Sejarah, keluarga, media, pelayanan.|Bisa tumbuh lewat usaha keluarga dengan batas jelas.", "Kamu berpandangan luas dan ingin utuh.|Cocok dengan pasangan yang mau bertumbuh bersama.|Internasional, bahasa, travel, daring.|Terbuka lewat jaringan lintas tempat.", "Kamu berjiwa muda dan berani mencoba.|Spontan dan bebas; sepakati komitmen sejak awal.|Kreatif, rintisan, lepas, petualangan.|Buat tabungan otomatis supaya tidak bocor."].map(x=>x.split("|"));
+const arti=n=>{const [nm,pl,mi,sr]=AR[n-1].split("|"),[g,c,k,u]=AD[n-1];return `<h3>${n}. ${nm}</h3><p>${g}</p><p>✨ Plus: ${pl}<br>🌧️ Minus: ${mi}<br>💞 Cinta: ${c}<br>💼 Karier: ${k}<br>💰 Uang: ${u}<br>🪡 Saran: ${sr}</p><p>🧵 Tanya dirimu: kapan terakhir kali sisi "${mi}" muncul, dan apa yang bisa kamu lakukan berbeda?</p>`};
+
+$("go").onclick=()=>{
+ const v=$("tgl").value, [y,m,d]=v.split("-").map(Number);
+ if(!v||y<1900||new Date(v)>new Date()){$("err").textContent="Isi tanggal lahir yang valid dulu ya (1900 sampai hari ini).";return}
+ $("err").textContent="";
+ const life=num(num(d)+num(m)+num(digit(y)));
+ const now=new Date().getFullYear(), py=t=>num(digit(d)+digit(m)+digit(t));
+ const L=LP[life].split("|");
+ $("lp").innerHTML=`<h2>Hai ${esc($("nama").value||"kamu")}! Life Path-mu</h2><div class="angka">${life}</div><h2 style="text-align:center">${L[0]}</h2><p>${L[1]}</p>`+
+ ["💪 Kekuatan","🧩 Tantangan","💞 Cinta","💼 Karier","🌷 Saran"].map((t,i)=>`<h3>${t}</h3><p>${L[i+2]}</p>`).join("")+
+ `<h3>🤝 Sering dianggap cocok dengan</h3><p>Life Path ${LX[life].split("|")[0]}. Angka lain tetap bisa cocok kalau saling mau belajar.</p><h3>💌 Afirmasi</h3><p>${LX[life].split("|")[1]}</p><h3>🎂 Angka hari lahir: ${num(d)}</h3><p>Bakat bawaanmu bernuansa ${LP[num(d)].split("|")[0]}: ${LP[num(d)].split("|")[2].toLowerCase()}.</p>
+ <h3>🗓️ Tahun pribadi</h3>`+[now,now+1].map(t=>{const n=py(t);return `<p>${t}: angka ${n}, tema ${["awal baru","kerja sama","berkarya","membangun","perubahan","keluarga","refleksi","hasil dan karier","penutupan","inspirasi"][n==11?9:n==22?3:n==33?5:n-1]}.</p>`}).join("");
+
+ const A=R(d),B=m,C=R(digit(y)),D=R(A,B,C),E=R(A,B,C,D);
+ const F=R(A,B),G=R(B,C),H=R(C,D),I=R(D,A);
+ const A1=R(A,E),B1=R(B,E),C1=R(C,E),D1=R(D,E),J=R(C1,D1);
+ const sky=R(B,D),earth=R(A,C),pri=R(sky,earth),sos=R(R(F,H),R(G,I)),spi=R(pri,sos);
+ // [judul, nilai, x, y, warna, penjelasan]
+ const P=[
+ ["Karakter diri",A,30,200,"#d9c8f6","Kesan pertama dan caramu tampil di dunia (dari hari lahir)."],
+ ["Bakat spiritual",B,200,30,"#d9c8f6","Bakat alami dan koneksi batin (dari bulan lahir)."],
+ ["Potensi materi",C,370,200,"#ffb3c1","Cara mengolah peluang dan rezeki (dari tahun lahir)."],
+ ["Pelajaran karma",D,200,370,"#ffb3c1","PR hidup yang sering berulang sampai dipahami."],
+ ["Zona nyaman",E,200,200,"#ffd977","Pusat diri: kondisi yang membuatmu terisi."],
+ ["Leluhur ayah, sisi spiritual",F,80,80,"#bfe5d6","Bakat warisan dari garis ayah."],
+ ["Leluhur ibu, sisi spiritual",G,320,80,"#bfe5d6","Bakat warisan dari garis ibu."],
+ ["Leluhur ayah, sisi materi",H,320,320,"#bfe5d6","Pola materi dan tanggung jawab dari garis ayah."],
+ ["Leluhur ibu, sisi materi",I,80,320,"#bfe5d6","Pola materi dan tanggung jawab dari garis ibu."],
+ ["Ekspresi diri",A1,100,200,"#fff","Keinginan hati dalam mengekspresikan diri."],
+ ["Suara hati",B1,200,100,"#fff","Yang dirindukan jiwamu."],
+ ["Pintu rezeki",C1,300,200,"#fff","Sikap yang membuka pekerjaan dan uang."],
+ ["Pintu cinta",D1,200,300,"#fff","Sikap yang membuka hubungan."],
+ ["Keseimbangan cinta dan uang",J,250,250,"#ffd977","Titik temu urusan hati dan dompet."],
+ ["Jalur cinta",R(D1,J),225,275,"#ffb3c1","Gambaran pasangan dan pelajaran dalam relasi."],
+ ["Jalur uang",R(C1,J),275,225,"#ffd977","Bidang dan cara kerja yang mendukung rezeki."]];
+ const extra=[["Misi pribadi (sekitar usia 20–40)",pri,`Langit ${sky} + Bumi ${earth}: mengenal dan menyeimbangkan diri.`],["Misi sosial (sekitar usia 40–60)",sos,"Peranmu bagi keluarga dan masyarakat."],["Misi spiritual",spi,"Warisan makna yang ingin kamu tinggalkan."]];
+
+ const garis=(a,b)=>`<line x1="${P[a][2]}" y1="${P[a][3]}" x2="${P[b][2]}" y2="${P[b][3]}" stroke="#c2456b" stroke-width="3" stroke-dasharray="8 6"/>`;
+ $("chart").innerHTML=[[0,1],[1,2],[2,3],[3,0],[5,6],[6,7],[7,8],[8,5],[0,2],[1,3],[5,7],[6,8],[11,12]].map(([a,b])=>garis(a,b)).join("")+
+ P.map((p,i)=>`<g class="node" data-i="${i}" tabindex="0" role="button" aria-label="${p[0]} ${p[1]}"><circle cx="${p[2]}" cy="${p[3]}" r="${i>13?15:20}" fill="${p[4]}" stroke="#4a2a45" stroke-width="3"/><circle cx="${p[2]}" cy="${p[3]}" r="${i>13?11:15}" fill="none" stroke="#c2456b" stroke-dasharray="3 3"/><text x="${p[2]}" y="${p[3]+6}" text-anchor="middle" font-weight="700" font-size="16" fill="#4a2a45">${p[1]}</text></g>`).join("");
+ const baca=(j,n,t)=>`<p><b>${j}</b>: ${t}</p>${arti(n)}`;
+ document.querySelectorAll(".node").forEach(g=>{
+  const show=()=>{const p=P[g.dataset.i];$("info").innerHTML=baca(p[0],p[1],p[5])};
+  g.onclick=show;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show()}};
+ });
+ $("info").innerHTML=baca(P[4][0],E,P[4][5]);
+ $("semua").innerHTML=P.map(p=>[p[0],p[1],p[5]]).concat(extra).map(([j,n,t])=>`<details><summary>${j}: ${n}</summary>${baca(j,n,t)}</details>`).join("");
+
+ const nm=n=>`${n} ${AR[n-1].split("|")[0]}`, kartu=(j,t)=>`<section class="kain"><h2>${j}</h2>${t}</section>`;
+ const rantai=(arr,label)=>arr.map((n,i)=>`<h3>${label[i]}: ${nm(n)}</h3><p>Kekuatan yang dipakai: ${AR[n-1].split("|")[1]}. Yang perlu dijaga: ${AR[n-1].split("|")[2]}. Latihan: ${AR[n-1].split("|")[3]}.</p>`).join("");
+ const CK=[["👑 Sahasrara","makna hidup, kepala",A,B],["👁️ Ajna","intuisi, cara pandang",R(A,A1),R(B,B1)],["🗣️ Vishuddha","komunikasi, ekspresi",A1,B1],["💚 Anahata","kasih, relasi",R(A1,E),R(B1,E)],["☀️ Manipura","percaya diri, kendali",E,E],["🧡 Svadhisthana","rasa, kesenangan",C1,D1],["❤️ Muladhara","rasa aman, materi",C,D]];
+ const tf=R(...CK.map(c=>c[2])), te=R(...CK.map(c=>c[3]));
+ const baris=[...CK,["🧵 Total","gambaran keseluruhan",tf,te]].map(([c,t,f,e])=>`<tr><td><b>${c}</b><br><small>${t}</small></td><td>${f}</td><td>${e}</td><td>${R(f,e)}</td></tr>`).join("");
+ const lahir=new Date(y,m-1,d), kini=new Date();
+ const umur=kini.getFullYear()-y-(kini<new Date(kini.getFullYear(),m-1,d)?1:0);
+ const O=[A,F,B,G,C,H,D,I];
+ const usia=O.flatMap((n,i)=>[[i*10,n],[i*10+5,R(n,O[(i+1)%8])]]).map(([u,n])=>`<tr class="${umur>=u&&umur<u+5?"now":""}"><td>${u}–${u+4}</td><td>${nm(n)}</td><td>${AR[n-1].split("|")[3]}</td></tr>`).join("");
+ $("pro").innerHTML=
+ kartu("🌟 Ringkasan inti",`<p>Karakter <b>${nm(A)}</b>, pusat diri <b>${nm(E)}</b>, pelajaran karma <b>${nm(D)}</b>. Usiamu sekarang ${umur} tahun.</p><button onclick="print()">🖨️ Simpan laporan sebagai PDF</button>`)+
+ kartu("🎁 Garis bakat",rantai([B,B1,R(B,B1)],["Bakat utama","Bakat hati","Bakat penghubung"]))+
+ kartu("🪢 Ekor karma",`<p>Kombinasi <b>${D1}-${R(D,D1)}-${D}</b>. Dibaca sebagai pola lama yang cenderung berulang.</p>`+rantai([D1,R(D,D1),D],["Pemicu","Pola tengah","Akar pelajaran"]))+
+ kartu("🌈 Peta chakra",`<div class="scroll"><table><tr><th>Chakra</th><th>Fisik</th><th>Energi</th><th>Emosi</th></tr>${baris}</table></div><p><small>Ini simbol refleksi, bukan pemeriksaan kesehatan. Keluhan tubuh tetap dibawa ke dokter.</small></p>`)+
+ kartu("⏳ Peta usia",`<p>Baris kuning adalah fase usiamu sekarang.</p><div class="scroll"><table><tr><th>Usia</th><th>Arcana</th><th>Fokus</th></tr>${usia}</table></div>`);
+ $("semua").querySelectorAll("details").forEach(x=>x.open=false);
+
+ // tema|fokus|hindari
+ const TH=["Awal baru|memulai rencana dan mengenalkan diri|menunda karena menunggu sempurna","Kerja sama|merawat relasi dan bersabar|memaksakan hasil cepat","Berkarya|berekspresi dan memperluas pergaulan|tenaga tercecer","Membangun|rutinitas, keterampilan, tabungan|jalan pintas","Perubahan|mencoba hal baru dan luwes|keputusan impulsif","Keluarga dan cinta|tanggung jawab dan keharmonisan|memikul semua sendirian","Refleksi|belajar, istirahat, mendalami|mengurung diri","Hasil dan karier|negosiasi, target, keuangan|mengorbankan kesehatan","Penutupan|menuntaskan dan melepaskan|mempertahankan yang sudah selesai"];
+ const satu=n=>{while(n>9)n=digit(n);return n};
+ const tampil=()=>{
+  const t=+$("thn").value, py=satu(digit(d)+digit(m)+digit(t)), a=R(d,m,digit(t));
+  const [tema,fokus,hindari]=TH[py-1].split("|"), [an,pl,mi,sr]=AR[a-1].split("|"), [g,c,k,u]=AD[a-1];
+  const bulan=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"].map((b,i)=>{const n=satu(py+i+1);return `<tr><td>${b}</td><td>${n}. ${TH[n-1].split("|")[0]}</td><td>${TH[n-1].split("|")[1]}</td></tr>`}).join("");
+  $("tahun").innerHTML=`<h3>${t}, usia ${t-y} tahun</h3><p><b>Tahun pribadi ${py}: ${tema}.</b> Fokus pada ${fokus}. Hindari ${hindari}.</p><h3>Energi arcana: ${a}. ${an}</h3><p>✨ Peluang: ${pl}<br>🌧️ Waspada: ${mi}<br>💞 Cinta: ${c}<br>💼 Karier: ${k}<br>💰 Uang: ${u}<br>🪡 Saran: ${sr}</p><h3>Per bulan</h3><div class="scroll"><table><tr><th>Bulan</th><th>Tema</th><th>Fokus</th></tr>${bulan}</table></div>`;
+ };
+ const pilih=$("thn").value||"2027";
+ $("thn").innerHTML=Array.from({length:14},(_,i)=>`<option>${2027+i}</option>`).join("");
+ $("thn").value=pilih;$("thn").onchange=tampil;tampil();
+ $("hasil").style.display="block";
+ $("lp").scrollIntoView({behavior:"smooth"});
+};
+onbeforeprint=()=>document.querySelectorAll("details").forEach(x=>x.open=true);
+</script>
+</body>
+</html>
