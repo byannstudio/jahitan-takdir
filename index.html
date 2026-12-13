@@ -162,8 +162,8 @@ $("go").onclick=()=>{
   const bulan=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"].map((b,i)=>{const n=satu(py+i+1);return `<tr><td>${b}</td><td>${n}. ${TH[n-1].split("|")[0]}</td><td>${TH[n-1].split("|")[1]}</td></tr>`}).join("");
   $("tahun").innerHTML=`<h3>${t}, usia ${t-y} tahun</h3><p><b>Tahun pribadi ${py}: ${tema}.</b> Fokus pada ${fokus}. Hindari ${hindari}.</p><h3>Energi arcana: ${a}. ${an}</h3><p>✨ Peluang: ${pl}<br>🌧️ Waspada: ${mi}<br>💞 Cinta: ${c}<br>💼 Karier: ${k}<br>💰 Uang: ${u}<br>🪡 Saran: ${sr}</p><h3>Per bulan</h3><div class="scroll"><table><tr><th>Bulan</th><th>Tema</th><th>Fokus</th></tr>${bulan}</table></div>`;
  };
- const pilih=$("thn").value||"2027";
- $("thn").innerHTML=Array.from({length:14},(_,i)=>`<option>${2027+i}</option>`).join("");
+ const pilih=$("thn").value||"2026";
+ $("thn").innerHTML=Array.from({length:14},(_,i)=>`<option>${2026+i}</option>`).join("");
  $("thn").value=pilih;$("thn").onchange=tampil;tampil();
  $("hasil").style.display="block";
  $("lp").scrollIntoView({behavior:"smooth"});
